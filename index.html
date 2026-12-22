@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="刘嘉伟作品集：在线斗地主平台、桌宠六嘉、Unity 3D 跑酷、AE 独钓寒江、海克斯棋女王蜂、灵境器蕴 TouchDesigner、旅游管理系统与 AI 出题系统">
+  <title>作品集 | 刘嘉伟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="hero-text">
+          <p class="eyebrow">交互媒体 · Python / Unity 开发 · 动态视觉</p>
+          <h1>刘嘉伟</h1>
+          <p class="subtitle">大四 · 作品集 · 2026 届</p>
+          <p class="hero-line">我用 Python 和 Unity 做能玩的东西，也用 AE 和 TouchDesigner 做能看的东西。</p>
+          <div class="hero-badges">
+            <span class="badge badge-open">正在寻找 2026 届校招 / 实习机会</span>
+            <span class="badge">成都 · 可远程</span>
+          </div>
+        </div>
+        <div class="avatar">
+          <img src="assets/avatar.jpg" alt="刘嘉伟头像" />
+        </div>
+      </div>
+      <nav class="hero-nav" aria-label="项目导航">
+        <a href="#about">关于我</a>
+        <a href="#doudizhu">斗地主平台</a>
+        <a href="#liujia">桌宠六嘉</a>
+        <a href="#more">更多项目</a>
+        <a href="#others">其他作品</a>
+        <a href="#skills">技能</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 关于我：左右分栏 -->
+    <section class="about" id="about">
+      <div class="about-left">
+        <h2 class="section-title">关于我</h2>
+        <p>
+          我是刘嘉伟，2026 届本科毕业生，方向是交互媒体与游戏开发。
+          过去两年里我独立完成了在线斗地主平台、桌面虚拟角色“六嘉”、
+          Unity 3D 跑酷、AE 动画短片《独钓寒江》，
+          也做过海克斯棋 AI 对弈、TouchDesigner 手势交互装置，
+          以及一个整合 AI 出题的旅游管理系统。
+        </p>
+        <p>
+          我的习惯是<strong>把东西做完再优化</strong>：先跑通完整闭环，再回头补状态同步、
+          异常处理和交互细节。我偏好原生技术栈（FastAPI、Pygame、Dev C++、原生 JS），
+          因为我想清楚每一层在做什么。
+        </p>
+      </div>
+      <div class="about-right">
+        <div class="about-facts">
+          <div class="fact">
+            <span class="fact-num">7</span>
+            <span class="fact-label">完整项目</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">3</span>
+            <span class="fact-label">技术栈方向</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">4</span>
+            <span class="fact-label">TouchDesigner 文物</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">72h</span>
+            <span class="fact-label">桌宠连续运行测试</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心项目标题 -->
+    <section class="section-head" id="core">
+      <h2 class="section-title">核心项目</h2>
+      <p class="section-sub">两个我投入最多、也最能代表我能力的项目，左右交错排列。</p>
+    </section>
+
+    <!-- 项目 1：斗地主（左文右图） -->
+    <section class="project project-core project-split" id="doudizhu">
+      <div class="project-text">
+        <div class="project-head">
+          <span class="tag">B/S 架构 · 在线博弈</span>
+          <h2>在线斗地主（二打一）博弈平台</h2>
+          <p class="meta">FastAPI · WebSocket · MySQL · 原生 HTML/CSS/JS</p>
+        </div>
+        <p class="desc">
+          基于 B/S 架构的在线斗地主平台。服务端采用 FastAPI 提供 HTTP 与 WebSocket 服务，
+          MySQL 存储用户与对局数据，前端使用原生 HTML/CSS/JavaScript 构建，
+          浏览器接入即可完成注册登录、匹配开局、叫地主、出牌、胜负结算与积分更新的完整闭环。
+        </p>
+        <div class="pdo">
+          <div class="pdo-item">
+            <h4>问题</h4>
+            <p>三人对局客户端作弊风险高，断线后状态易丢失。</p>
+          </div>
+          <div class="pdo-item">
+            <h4>我的决策</h4>
+            <p>牌型校验与回合控制全部在服务端完成，房间状态持久化到 MySQL。</p>
+          </div>
+          <div class="pdo-item">
+            <h4>结果</h4>
+            <p>稳定完成三人对局，积分守恒正确，前后端状态同步一致。</p>
+          </div>
+        </div>
+        <details class="more-detail">
+          <summary>技术细节与功能清单</summary>
+          <ul class="features">
+            <li>统一发牌与个性化手牌展示</li>
+            <li>牌型合法性判断与服务端权威回合控制</li>
+            <li>断线认输结算、房间持久化连局</li>
+            <li>历史战绩查询、头像上传、出牌偏好设置</li>
+            <li>WebSocket 实时状态推送，回合切换延迟低于 100ms</li>
+          </ul>
+        </details>
+      </div>
+      <div class="project-media">
+        <div class="media">
+          <video controls poster="assets/ddz-cover.webp" preload="none" playsinline>
+            <source src="assets/ddz-demo.mp4" type="video/mp4">
+            你的浏览器不支持 video 标签。
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- 项目 1 延伸：旅游管理系统 + AI 出题（横向子卡片） -->
+    <section class="subprojects" id="tourism">
+      <h3 class="subprojects-title">同源延伸：旅游管理系统 + 智能 AI 出题</h3>
+      <div class="subproject-grid">
+        <article class="subproject">
+          <span class="tag">IDEA · Java Web · 3 级权限</span>
+          <h4>3 级旅游管理系统</h4>
+          <p class="meta">Java · Spring Boot · MySQL · 基于 IDEA</p>
+          <p class="desc">
+            面向游客、管理员、超级管理员的三级权限旅游管理系统，
+            覆盖线路管理、订单管理、用户管理与数据统计。
+          </p>
+        </article>
+        <article class="subproject">
+          <span class="tag">AI 应用 · 智能出题</span>
+          <h4>智能 AI 出题系统</h4>
+          <p class="meta">Python · 大语言模型 API · 结构化输出</p>
+          <p class="desc">
+            调用大语言模型 API，根据知识点自动生成题目与解析，
+            输出结构化题目结果，用于快速组卷与自测。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 项目 2：六嘉（右文左图） -->
+    <section class="project project-core project-split project-reverse" id="liujia">
+      <div class="project-text">
+        <div class="project-head">
+          <span class="tag">桌面应用 · 虚拟角色</span>
+          <h2>桌面虚拟角色系统“六嘉”</h2>
+          <p class="meta">Python · Pygame · Tkinter · 大语言模型对话</p>
+        </div>
+        <p class="desc">
+          基于 Python 的桌面虚拟角色系统。以 Pygame 作为主渲染引擎，
+          结合 Tkinter 实现独立悬浮窗口，构建了一个能够播放 AIGC 动画、
+          响应鼠标交互、调用本地/云端大语言模型进行对话的桌面陪伴精灵。
+        </p>
+        <div class="pdo">
+          <div class="pdo-item">
+            <h4>问题</h4>
+            <p>桌面角色要在不打扰用户的前提下表达状态，并保持低占用。</p>
+          </div>
+          <div class="pdo-item">
+            <h4>我的决策</h4>
+            <p>Pygame 状态机管理 6 套动画，Tkinter 透明置顶，四模块解耦。</p>
+          </div>
+          <div class="pdo-item">
+            <h4>结果</h4>
+            <p>连续运行 72 小时无崩溃，CPU 占用低于 5%。</p>
+          </div>
+        </div>
+        <details class="more-detail">
+          <summary>技术细节与功能清单</summary>
+          <ul class="features">
+            <li>多套动画状态机：待机、挥手、拖动、点头、思考、惊喜</li>
+            <li>时间感知问候与身体部位点击反馈</li>
+            <li>流式对话输出、拖动跟随</li>
+            <li>模块化设计：窗口管理、动画控制、对话管理、交互管理解耦</li>
+          </ul>
+        </details>
+      </div>
+      <div class="project-media">
+        <div class="media">
+          <video controls poster="assets/liujia-cover.webp" preload="none" playsinline>
+            <source src="assets/liujia-demo.mp4" type="video/mp4">
+            你的浏览器不支持 video 标签。
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- 更多项目：三列横排卡片 -->
+    <section class="section-head" id="more">
+      <h2 class="section-title">更多项目</h2>
+      <p class="section-sub">三个轻量项目，三列横排，点击卡片展开详情。</p>
+    </section>
+
+    <div class="project-grid">
+      <article class="project-card" id="parkour">
+        <div class="card-media">
+          <img src="assets/parkour-cover.webp" alt="3D 跑酷游戏封面" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="tag">Unity · 3D 游戏</span>
+          <h3>3D 跑酷游戏</h3>
+          <p class="card-meta">Unity · C# · 物理碰撞 · 关卡逻辑</p>
+          <p class="card-desc">角色自动前进、左右变道、跳跃与攻击碰撞判定。</p>
+          <details class="card-detail">
+            <summary>查看详情</summary>
+            <video controls poster="assets/parkour-cover.webp" preload="none" playsinline>
+              <source src="assets/parkour-demo.mp4" type="video/mp4">
+              你的浏览器不支持 video 标签。
+            </video>
+            <ul class="features">
+              <li>角色控制与输入响应</li>
+              <li>攻击碰撞检测与特效表现</li>
+              <li>关卡场景搭建与节奏设计</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article class="project-card" id="dudiao">
+        <div class="card-media">
+          <img src="assets/dudiao-cover.webp" alt="独钓寒江封面" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="tag">AE 动画短片</span>
+          <h3>《独钓寒江》</h3>
+          <p class="card-meta">Adobe After Effects · 时长 41s · 4.8MB</p>
+          <p class="card-desc">以柳宗元《江雪》为文本依据的 AE 动画短片。</p>
+          <details class="card-detail">
+            <summary>查看详情</summary>
+            <video controls poster="assets/dudiao-cover.webp" preload="none" playsinline>
+              <source src="assets/dudiao.mp4" type="video/mp4">
+              你的浏览器不支持 video 标签。
+            </video>
+          </details>
+        </div>
+      </article>
+
+      <article class="project-card" id="ai-summary">
+        <div class="card-media">
+          <img src="assets/ai-summary-cover.webp" alt="AI 网页内容摘要封面" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="tag">AI 应用 · 小工具</span>
+          <h3>AI 网页内容摘要</h3>
+          <p class="card-meta">Python · 大语言模型 API · 文本处理</p>
+          <p class="card-desc">调用大语言模型 API 对网页正文进行提取与摘要生成。</p>
+          <details class="card-detail">
+            <summary>查看详情</summary>
+            <video controls poster="assets/ai-summary-cover.webp" preload="none" playsinline>
+              <source src="assets/ai-summary-demo.mp4" type="video/mp4">
+              你的浏览器不支持 video 标签。
+            </video>
+            <ul class="features">
+              <li>网页正文提取与清洗</li>
+              <li>大模型 API 调用与摘要生成</li>
+              <li>结构化输出展示</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+    </div>
+
+    <!-- 其他作品：2×2 横排网格 -->
+    <section class="section-head" id="others">
+      <h2 class="section-title">其他作品</h2>
+      <p class="section-sub">两个独立方向的尝试：AI 对弈与手势交互装置。</p>
+    </section>
+
+    <div class="other-grid">
+      <!-- 海克斯棋 -->
+      <article class="other-card" id="hexchess">
+        <div class="other-media other-media-placeholder">
+          <span>HexChess · 女王蜂</span>
+        </div>
+        <div class="other-body">
+          <span class="tag">Dev C++ · 博弈 AI</span>
+          <h3>海克斯棋 — 女王蜂</h3>
+          <p class="card-meta">C++ · Dev C++ · 六边形棋盘 · 极小极大搜索</p>
+          <p class="card-desc">
+            基于六边形棋盘的海克斯棋（HexChess）对弈程序，
+            以“女王蜂”为核心棋子，实现合法走法生成、
+            极小极大搜索与评估函数，支持人机对弈。
+          </p>
+          <ul class="features">
+            <li>六边形坐标与邻居关系建模</li>
+            <li>女王蜂走法生成与合法性校验</li>
+            <li>极小极大 + 评估函数的人机对弈</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 灵境·器蕴 -->
+      <article class="other-card other-card-wide" id="lingjing">
+        <div class="other-body">
+          <span class="tag">TouchDesigner · 手势交互</span>
+          <h3>灵境·器蕴</h3>
+          <p class="card-meta">TouchDesigner · 手势识别 · 粒子系统 · 4 件文物</p>
+          <p class="card-desc">
+            基于 TouchDesigner 的手势交互展示装置，
+            通过手势切换展示四件文物的粒子效果，
+            将文物形态以粒子化方式呈现，观众挥手即可切换展品。
+          </p>
+        </div>
+        <div class="artifact-grid">
+          <figure class="artifact">
+            <img src="assets/artifact-1.webp" alt="文物一粒子效果" loading="lazy" />
+            <figcaption>文物一</figcaption>
+          </figure>
+          <figure class="artifact">
+            <img src="assets/artifact-2.webp" alt="文物二粒子效果" loading="lazy" />
+            <figcaption>文物二</figcaption>
+          </figure>
+          <figure class="artifact">
+            <img src="assets/artifact-3.webp" alt="文物三粒子效果" loading="lazy" />
+            <figcaption>文物三</figcaption>
+          </figure>
+          <figure class="artifact">
+            <img src="assets/artifact-4.webp" alt="文物四粒子效果" loading="lazy" />
+            <figcaption>文物四</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+
+    <!-- 技能：左右两栏横向排列 -->
+    <section class="skills" id="skills">
+      <h2 class="section-title">技能与工具</h2>
+      <p class="section-sub">按项目使用频率标注，不做虚高百分比，左右两栏横向排列。</p>
+      <div class="skill-columns">
+        <div class="skill-col">
+          <div class="skill-row">
+            <span class="skill-name">Python</span>
+            <span class="skill-level">日常使用</span>
+            <div class="skill-bar"><span style="width: 90%"></span></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">FastAPI / WebSocket</span>
+            <span class="skill-level">项目级</span>
+            <div class="skill-bar"><span style="width: 75%"></span></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Pygame / Tkinter</span>
+            <span class="skill-level">项目级</span>
+            <div class="skill-bar"><span style="width: 80%"></span></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">C++ / Dev C++</span>
+            <span class="skill-level">项目级</span>
+            <div class="skill-bar"><span style="width: 70%"></span></div>
+          </div>
+        </div>
+        <div class="skill-col">
+          <div class="skill-row">
+            <span class="skill-name">Unity / C#</span>
+            <span class="skill-level">项目级</span>
+            <div class="skill-bar"><span style="width: 65%"></span></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">TouchDesigner</span>
+            <span class="skill-level">作品级</span>
+            <div class="skill-bar"><span style="width: 60%"></span></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Adobe After Effects</span>
+            <span class="skill-level">作品级</span>
+            <div class="skill-bar"><span style="width: 70%"></span></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">MySQL</span>
+            <span class="skill-level">项目级</span>
+            <div class="skill-bar"><span style="width: 65%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>想聊聊？</h2>
+      <p>如果你在找能做完整闭环的交互媒体 / 游戏开发实习生，欢迎直接联系我。</p>
+      <a class="cta-btn" href="mailto:1755278744@qq.com">发邮件给我</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>联系我：1755278744@qq.com · 微信：19934500039</p>
+    <p class="copyright">© 2026 刘嘉伟</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
