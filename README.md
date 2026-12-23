@@ -247,22 +247,3 @@
 | Adobe After Effects | 作品级 | `███████░░░` 70% |
 | MySQL | 项目级 | `██████░░░░` 65% |
 
----
-
-## 素材与视频说明
-
-页面与本文引用的素材均放在 `assets/` 下：
-
-- 图片：`avatar.jpg`、`ddz-cover.webp`、`liujia-cover.webp`、`lvyou.webp`、`lvyou2.webp`、`parkour-cover.webp`、`dudiao-cover.webp`、`ai.webp`、`ai-summary-cover.webp`、`hex.webp`、`artifact-1.webp` ～ `artifact-4.webp`
-- 视频：`ddz-demo.mp4`、`liujia-demo.mp4`、`parkour-demo.mp4`、`dudiao.mp4`、`ai-summary-demo.mp4`
-
-> GitHub README 网页端支持 `<video>` 标签播放仓库内 mp4；移动端或部分第三方客户端若无法播放，可查看对应封面图。
-
-如需在 README 里用 GIF 替代视频（兼容性最稳），可用 ffmpeg 生成：
-
-```bash
-ffmpeg -i assets/ddz-demo.mp4 -vf "fps=12,scale=640:-1" assets/ddz-demo.gif
-ffmpeg -i assets/liujia-demo.mp4 -vf "fps=12,scale=640:-1" assets/liujia-demo.gif
-ffmpeg -i assets/parkour-demo.mp4 -vf "fps=12,scale=640:-1" assets/parkour-demo.gif
-ffmpeg -i assets/dudiao.mp4 -vf "fps=12,scale=640:-1" assets/dudiao-demo.gif
-ffmpeg -i assets/ai-summary-demo.mp4 -vf "fps=12,scale=640:-1" assets/ai-summary-demo.gif
