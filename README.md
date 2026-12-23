@@ -10,6 +10,98 @@
 
 ---
 
+## 页面整页预览
+
+> 截图占位：把整页截图保存为 `assets/preview-full.png`，放在下面。
+
+![页面整页预览](assets/preview-full.png)
+
+---
+
+## 界面设计与视觉系统
+
+整页使用原生 HTML / CSS / JS 实现，视觉风格是「深色科技 + 霓虹描边 + 环境动效」。以下列出页面上实际呈现的界面设计元素。
+
+### 1. 色彩与材质系统
+
+| 变量 | 值 | 用途 |
+|---|---|---|
+| `--bg` | `#0a0c11` | 最底层深色背景 |
+| `--surface` | `#12161f` | 卡片与输入区底色 |
+| `--surface-2` | `#181d29` | 悬停态底色 |
+| `--border` | `#222a38` | 常规描边 |
+| `--border-glow` | `rgba(122,162,255,0.45)` | 悬停发光描边 |
+| `--text` | `#e8ecf2` | 主文字 |
+| `--muted` | `#8b95a7` | 次要文字 |
+| `--accent` | `#7aa2ff` | 主强调色（蓝） |
+| `--accent-2` | `#8c64ff` | 次强调色（紫） |
+| `--accent-3` | `#4ee0c0` | 点缀色（青） |
+
+三种强调色形成蓝 → 紫 → 青的渐变体系，用于描边、进度条、标题、徽章与粒子。
+
+### 2. 全局环境层
+
+- **背景网格**：44px 网格底纹，`gridDrift` 关键帧让背景位置缓慢平移（24s 循环）。
+- **鼠标光斑**：`body::after` 的径向渐变随 `--mx / --my` 跟随鼠标，叠加 SVG 噪点纹理（opacity 0.035）。
+- **顶部流动扫描线**：`body::before` 的 2px 渐变条，`scanLine` 6s 循环从左到右扫过。
+- **全页粒子画布**：`#bgCanvas` 固定定位铺满视口，`z-index: -1`，按面积计算粒子密度（`DENSITY = 0.00011`，上限 260），鼠标避让、标签页隐藏时暂停。
+- **滚动进度轨**：左侧 2px 固定竖条，`#scrollRailFill` 高度随滚动比例变化，渐变蓝→青→紫并带发光。
+
+### 3. Hero 区界面
+
+- **粒子画布**：`#heroCanvas` 铺满 Hero 区域，`opacity: 0.55`，粒子和连线随鼠标避让。
+- **极光背景**：三团径向渐变（蓝、紫、椭圆顶光）叠加。
+- **坐标网格**：Hero 内 80px 网格 + `mask-image` 径向渐隐，只保留顶部区域。
+- **名字**：`h1` 使用 `linear-gradient(135deg, #fff, #9fb6ff)` 裁切到文字，带发光阴影与底部渐变下划线。
+- **头像**：渐变描边圆环 + 两层旋转光环（`spinSlow` 24s 正向、36s 反向），`box-shadow` 双层发光。
+- **求职徽章**：`badgePulse` 3s 脉冲发光。
+- **锚点导航**：胶囊按钮，悬停变边框色并轻微上浮。
+
+### 4. 卡片界面（项目 / 旅游 / AI / 其他作品共用）
+
+- **渐变描边**：`padding-box` + `border-box` 双层背景，模拟 1px 渐变边框。
+- **悬停增强**：描边从暗蓝渐变切换为 蓝→青→紫 高亮，加三层 `box-shadow`（投影 + 1px 内描边 + 40px 外发光）。
+- **四角刻度角标**：`::after` 用 8 段 `linear-gradient` 画出四角 10px 的 L 形刻度，悬停时 `opacity` 从 0.25 升到 0.85。
+- **顶部高光线**：`::before` 顶部 1px 渐变线 + 鼠标跟随的局部高光（`--x / --y`）。
+- **3D 倾斜**：鼠标移动时 `rotateX / rotateY` 最大 ±2.2°，离开复位。
+- **媒体扫描线**：视频悬停时 `::after` 的纵向渐变从 `-100%` 滑到 `200%`。
+
+### 5. 标题与编号系统
+
+- **section 标题**：渐变文字（白 → 浅蓝 → 紫）+ 左侧 4px 发光竖条。
+- **编号徽章**：等宽字体 `ABOUT · 01` / `CORE · 02` 等，青色描边 + 发光。
+- **当前区块高亮**：滚动到某区块时 `.is-active` 触发编号描边变亮、标题竖条 `box-shadow` 变青（`IntersectionObserver` 之外的滚动监听实现）。
+- **标题下分割线**：1px 边框 + 左端 120px 渐变高亮条。
+
+### 6. 数据与技能界面
+
+- **数字事实卡**：渐变描边 + 顶部高光线，数字等宽字体带 `text-shadow` 发光，入场时 `IntersectionObserver` 触发 0 → 目标值计数动画（900ms，三次缓动）。
+- **技能条**：入场时 `width` 从 0 生长到目标值（1.2s），条内 `barShine` 3.5s 循环扫光。
+- **页签**：AI 问答卡片的四个胶囊页签，激活态为青→蓝渐变 + 发光。
+- **学习标签**：胶囊 chip，悬停变青色描边并上浮。
+
+### 7. 交互与可访问性
+
+- 视频懒加载：`preload="none"`，首次指针交互才取 metadata；同一时间只播一个视频。
+- `<details>` 互斥展开，避免页面被拉长。
+- `prefers-reduced-motion: reduce` 时关闭全部动画与过渡。
+- 响应式断点：960px（平板，单列化）与 640px（手机，隐藏 section 编号、技能条单行）。
+
+### 8. 页面区块与锚点
+
+| 区块 | 锚点 | 编号 | 形式 |
+|---|---|---|---|
+| 关于我 | `#about` | `ABOUT · 01` | 左右分栏 |
+| 核心项目 | `#core` | `CORE · 02` | 斗地主、六嘉左右交错 |
+| 同源延伸 | `#tourism` | `EXT · 02A` | 整行横铺 |
+| 更多项目 | `#more` | `MORE · 03` | 跑酷、独钓寒江上下交错 |
+| AI 工具 | `#ai-tools` | `AI · 03B` | 两列并排 |
+| 其他作品 | `#others` | `OTHER · 04` | 海克斯棋 + 灵境四角图 |
+| 当前在学 | `#learning` | `NOW · 05` | 横向标签条 |
+| 技能 | `#skills` | `STACK · 06` | 左右两栏 |
+
+---
+
 ## 关于我
 
 我是刘嘉伟，2026 届本科毕业生，方向是交互媒体与游戏开发。过去两年里我独立完成了在线斗地主平台、桌面虚拟角色「六嘉」、Unity 3D 跑酷、AE 动画短片《独钓寒江》，也做过海克斯棋 AI 对弈、TouchDesigner 手势交互装置，以及一个 AI 出题相关系统外加多级旅游管理系统。
@@ -251,9 +343,9 @@
 - 图片：`avatar.jpg`、`ddz-cover.webp`、`liujia-cover.webp`、`lvyou.webp`、`lvyou2.webp`、`parkour-cover.webp`、`dudiao-cover.webp`、`ai.webp`、`ai-summary-cover.webp`、`hex.webp`、`artifact-1.webp` ～ `artifact-4.webp`
 - 视频：`ddz-demo.mp4`、`liujia-demo.mp4`、`parkour-demo.mp4`、`dudiao.mp4`、`ai-summary-demo.mp4`
 
-> GitHub 的 README 在网页端支持 `<video>` 标签直接播放仓库内 mp4；在移动端或部分第三方客户端中若无法播放，可点击对应封面图下方的原始文件链接查看。
+> GitHub README 网页端支持 `<video>` 标签播放仓库内 mp4；移动端或部分第三方客户端若无法播放，可查看对应封面图。
 
-如需在 README 里用 GIF 替代视频（兼容性最稳），可用 ffmpeg 从 mp4 生成：
+如需在 README 里用 GIF 替代视频（兼容性最稳），可用 ffmpeg 生成：
 
 ```bash
 ffmpeg -i assets/ddz-demo.mp4 -vf "fps=12,scale=640:-1" assets/ddz-demo.gif
